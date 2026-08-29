@@ -36,8 +36,13 @@ for _, row in samples.iterrows():
 
     actual = "Fraud" if row["is_fraud"] == 1 else "Legitimate"
 
-    print(
-        f"Actual: {actual} | "
-        f"Predicted: {result['prediction']} | "
-        f"Probability: {result['fraud_probability']}"
-    )
+    if actual == "Fraud" and result["prediction"] == "Fraud":
+        print("\n--- CORRECT FRAUD CASE ---")
+        print(transaction)
+        print("API RESULT:", result)
+    else:
+        print(
+            f"Actual: {actual} | "
+            f"Predicted: {result['prediction']} | "
+            f"Probability: {result['fraud_probability']}"
+        )
